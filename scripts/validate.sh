@@ -57,16 +57,24 @@ for path in agent_files:
         errors.append(f"{path.relative_to(root)}: V2 permissions list is missing")
     if re.search(r"(?m)^(permission|bash|task):", frontmatter):
         errors.append(f"{path.relative_to(root)}: V1 permission/task fields remain")
+# Scan repository text files, not just agent prompts and runtime configuration.
+text_suffixes = {".md", ".mdx", ".json", ".jsonc", ".sh", ".yaml", ".yml", ".toml", ".txt"}
+for path in root.rglob("*"):
+    if not path.is_file() or ".git" in path.parts or path.suffix.lower() not in text_suffixes:
+        continue
+    try:
+        content = path.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError):
+        continue
     for pattern in secret_patterns:
-        if re.search(pattern, text):
+        if re.search(pattern, content):
             errors.append(f"{path.relative_to(root)}: possible credential detected")
-
-for pattern in secret_patterns:
-    if re.search(pattern, config_text):
-        errors.append("OpenCode configuration contains a possible credential")
 
 if (root / ".gitmodules").exists():
     errors.append("Stale .gitmodules file remains")
+for removed in ("neuron", "simplify"):
+    if (root / removed).exists():
+        errors.append(f"Removed repository component still exists: {removed}")
 if (root / "opencode" / "command").exists():
     errors.append("Use opencode/commands/; legacy singular command directory remains")
 if not (root / "opencode" / "commands" / "coordinate.md").is_file():

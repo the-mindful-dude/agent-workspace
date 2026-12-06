@@ -68,9 +68,11 @@ Edit files in this repository, not the installed copy. Run `sync.sh` after chang
 
 ## Permission model
 
-Routine workspace reads, edits, shell commands, tests, formatting, builds, Git inspection, and agent delegation are allowed without repeated approval prompts. Sensitive environment files and private keys are blocked. Hard resets, Git clean operations, recursive deletion, sudo, and forced pushes are blocked. Ordinary pushes are approval-gated; the coordinator must only request a push when the user explicitly asks for it. Commits are local.
+Routine work inside the active project—file reads and edits, shell commands, tests, builds, and specialist delegation—does not require repeated approval. Access to directories outside the active project and normal Git pushes remain approval-gated. Hard resets, Git clean operations, recursive deletion, sudo, forced pushes, and direct shell access to common secret-file patterns are blocked.
 
-The installer keeps explicit user denials and narrowly-scoped approval rules. It replaces blanket approval rules for the managed core tools so ordinary reads, edits, shell commands, and delegation do not repeatedly prompt. The original configuration is backed up before it is changed.
+The shell is intentionally permissive inside the active project to avoid constant prompts. OpenCode runs shell commands with your Linux user privileges; this is not a sandbox. Use the agents only in workspaces and repositories you trust.
+
+The installer keeps explicit user denials and narrowly-scoped approval rules, but replaces blanket approval rules for managed core tools. The original configuration is backed up before it is changed.
 
 ## Security
 
