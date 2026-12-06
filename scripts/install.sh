@@ -212,6 +212,23 @@ temporary.replace(target_path)
 PY
 
 printf '%s\t%s\n' "$CONFIG_REL" "$CONFIG_BACKUP" >> "$NEW_MANIFEST"
+
+# Preserve uninstall records for managed paths removed from this repository
+# (for example, the old singular command directory) across repeated syncs.
+if [[ -f "$MANIFEST" ]]; then
+  while IFS=
+
+printf 'Installed Agent Workspace configuration to %s\n' "$TARGET_DIR"
+printf 'Backups: %s\n' "$TARGET_DIR/.agent-workspace-backups/"
+printf 'Context7 uses OAuth; authenticate once with: opencode mcp auth context7\n'
+\t' read -r old_rel old_backup; do
+    [[ -n "$old_rel" ]] || continue
+    if ! awk -F '\t' -v path="$old_rel" '$1 == path { found=1 } END { exit !found }' "$NEW_MANIFEST"; then
+      printf '%s\t%s\n' "$old_rel" "$old_backup" >> "$NEW_MANIFEST"
+    fi
+  done < "$MANIFEST"
+fi
+
 mv -f -- "$NEW_MANIFEST" "$MANIFEST"
 
 printf 'Installed Agent Workspace configuration to %s\n' "$TARGET_DIR"

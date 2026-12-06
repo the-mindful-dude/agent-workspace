@@ -79,7 +79,8 @@ rows = [line.split("\t") for line in manifest.read_text(encoding="utf-8").splitl
 backup = next((row[1] for row in rows if row[0] == "agents/coder.md"), "")
 assert backup, "Original agent file backup was not retained across sync."
 assert (target / backup).read_text(encoding="utf-8") == "original coder\n"
-print("Idempotent sync backup check passed.")
+assert any(row[0] == "command/coordinate.md" for row in rows), "Sync dropped the removed legacy command restore record."
+print("Idempotent sync backup and removed-path recovery checks passed.")
 PY
 
 "$ROOT_DIR/scripts/uninstall.sh" --target "$TARGET_DIR"
