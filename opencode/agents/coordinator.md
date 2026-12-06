@@ -12,79 +12,40 @@ permissions:
     effect: allow
   - action: shell
     resource: "*"
+    effect: allow
+  - action: shell
+    resource: "*.env*"
     effect: deny
   - action: shell
-    resource: "git status*"
-    effect: allow
+    resource: "*/.ssh/*"
+    effect: deny
   - action: shell
-    resource: "git diff*"
-    effect: allow
+    resource: "*.pem"
+    effect: deny
   - action: shell
-    resource: "git log*"
-    effect: allow
+    resource: "*.key"
+    effect: deny
   - action: shell
-    resource: "git show*"
-    effect: allow
+    resource: "*id_rsa*"
+    effect: deny
   - action: shell
-    resource: "git branch*"
-    effect: allow
+    resource: "*id_ed25519*"
+    effect: deny
   - action: shell
-    resource: "git rev-parse*"
-    effect: allow
+    resource: "git reset --hard*"
+    effect: deny
   - action: shell
-    resource: "./scripts/validate.sh"
-    effect: allow
+    resource: "git clean*"
+    effect: deny
   - action: shell
-    resource: "bash scripts/validate.sh"
-    effect: allow
+    resource: "rm -rf*"
+    effect: deny
   - action: shell
-    resource: "npm test*"
-    effect: allow
+    resource: "rm -r*"
+    effect: deny
   - action: shell
-    resource: "npm run *"
-    effect: allow
-  - action: shell
-    resource: "pnpm test*"
-    effect: allow
-  - action: shell
-    resource: "pnpm run *"
-    effect: allow
-  - action: shell
-    resource: "bun test*"
-    effect: allow
-  - action: shell
-    resource: "bun run *"
-    effect: allow
-  - action: shell
-    resource: "pytest*"
-    effect: allow
-  - action: shell
-    resource: "python -m pytest*"
-    effect: allow
-  - action: shell
-    resource: "go test*"
-    effect: allow
-  - action: shell
-    resource: "go vet*"
-    effect: allow
-  - action: shell
-    resource: "cargo test*"
-    effect: allow
-  - action: shell
-    resource: "cargo clippy*"
-    effect: allow
-  - action: shell
-    resource: "dotnet test*"
-    effect: allow
-  - action: shell
-    resource: "make test*"
-    effect: allow
-  - action: shell
-    resource: "git add *"
-    effect: allow
-  - action: shell
-    resource: "git commit *"
-    effect: allow
+    resource: "sudo*"
+    effect: deny
   - action: shell
     resource: "git push*"
     effect: ask
@@ -92,8 +53,11 @@ permissions:
     resource: "git push --force*"
     effect: deny
   - action: shell
-    resource: "git push --force-with-lease*"
-    effect: deny
+    resource: "git add *"
+    effect: allow
+  - action: shell
+    resource: "git commit *"
+    effect: allow
   - action: subagent
     resource: "*"
     effect: allow
