@@ -29,6 +29,9 @@ permissions:
     resource: "git commit *"
     effect: deny
   - action: shell
+    resource: "git push*"
+    effect: deny
+  - action: shell
     resource: "git push *"
     effect: deny
   - action: subagent

@@ -39,12 +39,12 @@
     { "action": "edit", "resource": "*id_rsa*", "effect": "deny" },
     { "action": "edit", "resource": ".git/**", "effect": "deny" },
     { "action": "shell", "resource": "git reset --hard *", "effect": "deny" },
-    { "action": "shell", "resource": "git clean *", "effect": "deny" },
+    { "action": "shell", "resource": "git clean*", "effect": "deny" },
+    { "action": "shell", "resource": "git push*", "effect": "deny" },
     { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
     { "action": "shell", "resource": "rm -r *", "effect": "deny" },
     { "action": "shell", "resource": "sudo *", "effect": "deny" },
-    { "action": "shell", "resource": "git push --force *", "effect": "deny" },
-    { "action": "shell", "resource": "git push --force-with-lease *", "effect": "deny" }
+    { "action": "shell", "resource": "git push --force*", "effect": "deny" }
   ],
   "mcp": {
     "servers": {

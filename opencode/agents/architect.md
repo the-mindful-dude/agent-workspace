@@ -15,22 +15,22 @@ permissions:
     resource: "*"
     effect: deny
   - action: shell
-    resource: "git status *"
+    resource: "git status*"
     effect: allow
   - action: shell
-    resource: "git diff *"
+    resource: "git diff*"
     effect: allow
   - action: shell
-    resource: "git log *"
+    resource: "git log*"
     effect: allow
   - action: shell
-    resource: "git show *"
+    resource: "git show*"
     effect: allow
   - action: shell
-    resource: "git branch *"
+    resource: "git branch*"
     effect: allow
   - action: shell
-    resource: "git rev-parse *"
+    resource: "git rev-parse*"
     effect: allow
   - action: shell
     resource: "rg *"
@@ -42,7 +42,7 @@ permissions:
     resource: "find *"
     effect: allow
   - action: shell
-    resource: "ls *"
+    resource: "ls*"
     effect: allow
   - action: shell
     resource: "head *"

@@ -156,8 +156,29 @@ def merge(existing, managed):
     result = dict(existing)
     for key, value in managed.items():
         if key == "permissions" and isinstance(value, list):
-            # User rules remain after managed defaults and keep last-match precedence.
-            result[key] = value + list(existing.get(key, []))
+            # Managed defaults remove blanket prompts. Retain explicit denies and
+            # narrowly-scoped asks; discard broad core-tool asks that would make
+            # routine agent work prompt on every read, edit, or shell command.
+            existing_rules = existing.get(key, [])
+            managed_actions = {rule.get("action") for rule in value if isinstance(rule, dict)}
+            retained = []
+            for rule in existing_rules:
+                if not isinstance(rule, dict):
+                    continue
+                action = rule.get("action")
+                effect = rule.get("effect")
+                resource = rule.get("resource")
+                if effect == "deny":
+                    retained.append(rule)
+                elif effect == "ask":
+                    if resource == "*" and action in managed_actions:
+                        continue
+                    retained.append(rule)
+                elif action not in managed_actions:
+                    retained.append(rule)
+            result[key] = value + retained
+            # Remove deprecated V1 rules after the managed V2 rules are installed.
+            result.pop("permission", None)
         elif key == "mcp" and isinstance(value, dict):
             old_mcp = dict(existing.get(key, {}))
             merged_mcp = dict(old_mcp)
