@@ -214,20 +214,23 @@ PY
 printf '%s\t%s\n' "$CONFIG_REL" "$CONFIG_BACKUP" >> "$NEW_MANIFEST"
 
 # Preserve uninstall records for managed paths removed from this repository
-# (for example, the old singular command directory) across repeated syncs.
-if [[ -f "$MANIFEST" ]]; then
-  while IFS=
+# across repeated syncs. This includes backups for retired/renamed files.
+python3 - "$NEW_MANIFEST" "$MANIFEST" <<'PY'
+import sys
+from pathlib import Path
 
-printf 'Installed Agent Workspace configuration to %s\n' "$TARGET_DIR"
-printf 'Backups: %s\n' "$TARGET_DIR/.agent-workspace-backups/"
-printf 'Context7 uses OAuth; authenticate once with: opencode mcp auth context7\n'
-\t' read -r old_rel old_backup; do
-    [[ -n "$old_rel" ]] || continue
-    if ! awk -F '\t' -v path="$old_rel" '$1 == path { found=1 } END { exit !found }' "$NEW_MANIFEST"; then
-      printf '%s\t%s\n' "$old_rel" "$old_backup" >> "$NEW_MANIFEST"
-    fi
-  done < "$MANIFEST"
-fi
+new_path, old_path = map(Path, sys.argv[1:])
+if old_path.exists():
+    current_lines = new_path.read_text(encoding="utf-8").splitlines()
+    current_paths = {line.split("\t", 1)[0] for line in current_lines if line}
+    with new_path.open("a", encoding="utf-8") as output:
+        for line in old_path.read_text(encoding="utf-8").splitlines():
+            if not line:
+                continue
+            rel = line.split("\t", 1)[0]
+            if rel not in current_paths:
+                output.write(line + "\n")
+PY
 
 mv -f -- "$NEW_MANIFEST" "$MANIFEST"
 
