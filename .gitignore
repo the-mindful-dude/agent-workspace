@@ -1,0 +1,13 @@
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+*.p12
+*.pfx
+
+# Local backups and runtime state
+.agent-workspace-backups/
+.agent-workspace-manifest

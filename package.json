@@ -1,5 +1,0 @@
-{
-  "scripts": {
-    "copy:opencode": "rsync -av --exclude='.git' ~/.config/opencode/ ~/Desktop/agent-workspace/opencode/"
-  }
-}

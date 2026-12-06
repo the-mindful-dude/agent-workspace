@@ -1,1 +1,77 @@
-# agent-workspace
+# Agent Workspace
+
+A small, reusable home for engineering agents, workflows, and OpenCode configuration.
+
+The repository is the source of truth. OpenCode is the first supported runtime; workflow guidance is kept separate so it can be adapted to other agent environments without duplicating the engineering process.
+
+## Contents
+
+- `opencode/agents/` — coordinator and focused engineering specialists.
+- `opencode/commands/` — reusable OpenCode commands.
+- `opencode/opencode.json` — OpenCode V2 configuration, default agent, permissions, and MCP servers.
+- `opencode/AGENTS.md` — shared operating rules loaded by OpenCode.
+- `workflows/engineering.md` — task, delegation, parallelism, and recovery workflow.
+- `scripts/` — installation, synchronization, removal, and validation.
+
+There are no Git submodules or runtime package dependencies in this repository.
+
+## Requirements
+
+- OpenCode with V2 configuration support.
+- Bash and Python 3 for the management scripts.
+- Node.js/npm when using the Playwright MCP server.
+- A one-time browser OAuth sign-in for Context7.
+
+## Install
+
+Clone the repository, then run:
+
+    ./scripts/install.sh
+
+The installer targets `$XDG_CONFIG_HOME/opencode`, or `~/.config/opencode` when XDG_CONFIG_HOME is unset. Use `--target DIR` to select another location.
+
+The installer backs up files it replaces. It installs the managed agents and commands, installs the shared `AGENTS.md`, and merges the repository configuration into the existing OpenCode JSON/JSONC configuration while preserving unrelated settings and existing permission rules. JSONC comments are removed when a file is rewritten; a backup is kept.
+
+Validate before installing:
+
+    ./scripts/validate.sh
+
+## Use
+
+Start OpenCode and select the `coordinator` agent, or invoke:
+
+    /coordinate Implement the requested feature
+
+The coordinator classifies task complexity, delegates only when useful, launches independent work in parallel, keeps write scopes disjoint, and integrates verified results. OpenCode's built-in `explore` agent is used for read-only discovery; it is not duplicated here.
+
+Context7 uses its OAuth endpoint. Authenticate once with:
+
+    opencode mcp auth context7
+
+Alternatively, use OpenCode's MCP panel. No API key is stored in this repository.
+
+Playwright is configured as a local MCP server and starts through npx when OpenCode connects to it. It requires Node.js and may download the package on first use.
+
+## Update and remove
+
+After pulling repository changes, synchronize the managed files into the active OpenCode configuration:
+
+    ./scripts/sync.sh
+
+Remove the managed installation and restore the files backed up by the installer:
+
+    ./scripts/uninstall.sh
+
+Both scripts accept `--target DIR`. Backups are retained under `<target>/.agent-workspace-backups/`.
+
+Edit files in this repository, not the installed copy. Run `sync.sh` after changing the repository.
+
+## Permission model
+
+Routine workspace reads, edits, shell commands, tests, formatting, builds, Git inspection, and agent delegation are allowed without repeated approval prompts. Sensitive environment files and private keys are blocked. Hard resets, Git clean operations, recursive deletion, sudo, and forced pushes are blocked. The coordinator must only push when the user explicitly asks it to push for the current task; commits are local.
+
+Existing user-defined permission rules are preserved and remain later in the merged permission list, so pre-existing stricter rules can still restrict an action.
+
+## Security
+
+Never commit API keys, tokens, passwords, private keys, or real environment files. See [SECURITY.md](SECURITY.md). A Context7 credential was present in an earlier public revision of this repository; rotate that credential even though it has been removed from the current configuration.
