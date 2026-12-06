@@ -89,10 +89,10 @@ permissions:
     resource: "git push*"
     effect: ask
   - action: shell
-    resource: "git push --force *"
+    resource: "git push --force*"
     effect: deny
   - action: shell
-    resource: "git push --force-with-lease *"
+    resource: "git push --force-with-lease*"
     effect: deny
   - action: subagent
     resource: "*"

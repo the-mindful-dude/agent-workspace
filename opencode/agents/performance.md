@@ -52,19 +52,19 @@ permissions:
     effect: allow
 
   - action: shell
-    resource: "go test *"
+    resource: "go test*"
     effect: allow
   - action: shell
-    resource: "cargo bench *"
+    resource: "cargo bench*"
     effect: allow
   - action: shell
-    resource: "npm run bench *"
+    resource: "npm run bench*"
     effect: allow
   - action: shell
-    resource: "pnpm bench *"
+    resource: "pnpm bench*"
     effect: allow
   - action: shell
-    resource: "pytest *"
+    resource: "pytest*"
     effect: allow
   - action: subagent
     resource: "*"

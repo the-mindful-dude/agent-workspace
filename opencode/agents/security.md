@@ -52,19 +52,19 @@ permissions:
     effect: allow
 
   - action: shell
-    resource: "npm audit *"
+    resource: "npm audit*"
     effect: allow
   - action: shell
-    resource: "pnpm audit *"
+    resource: "pnpm audit*"
     effect: allow
   - action: shell
-    resource: "cargo audit *"
+    resource: "cargo audit*"
     effect: allow
   - action: shell
-    resource: "pip-audit *"
+    resource: "pip-audit*"
     effect: allow
   - action: shell
-    resource: "govulncheck *"
+    resource: "govulncheck*"
     effect: allow
   - action: subagent
     resource: "*"

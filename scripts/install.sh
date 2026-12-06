@@ -171,7 +171,7 @@ def merge(existing, managed):
                 if effect == "deny":
                     retained.append(rule)
                 elif effect == "ask":
-                    if resource == "*" and action in managed_actions:
+                    if resource == "*" and (action == "*" or action in managed_actions):
                         continue
                     retained.append(rule)
                 elif action not in managed_actions:
