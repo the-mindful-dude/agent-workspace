@@ -1,0 +1,19 @@
+name: Validate Agent Workspace
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate configuration and shell syntax
+        run: ./scripts/validate.sh
+      - name: Test install, sync, and uninstall
+        run: ./scripts/test-install.sh
