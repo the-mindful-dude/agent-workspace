@@ -25,7 +25,7 @@ if config.get("default_agent") != "coordinator":
     errors.append("default_agent must be coordinator")
 if config.get("experimental", {}).get("subagent_depth", 0) < 2:
     errors.append("experimental.subagent_depth must be at least 2")
-if config.get("mcp", {}).get("servers", {}).get("context7", {}).get("url") != "https://mcp.context7.com/mcp/oauth":
+if config.get("mcp", {}).get("servers", {}).get("context7", {}).get("url") != "https://mcp.context7.com/mcp":
     errors.append("Context7 must use the OAuth endpoint")
 if config.get("mcp", {}).get("servers", {}).get("context7", {}).get("headers"):
     errors.append("Context7 must not contain hard-coded headers or credentials")

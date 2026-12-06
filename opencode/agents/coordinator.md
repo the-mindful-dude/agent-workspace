@@ -39,7 +39,7 @@ permissions:
     effect: allow
   - action: shell
     resource: "git push *"
-    effect: allow
+    effect: ask
   - action: shell
     resource: "git push --force *"
     effect: deny

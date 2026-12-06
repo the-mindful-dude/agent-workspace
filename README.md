@@ -68,7 +68,7 @@ Edit files in this repository, not the installed copy. Run `sync.sh` after chang
 
 ## Permission model
 
-Routine workspace reads, edits, shell commands, tests, formatting, builds, Git inspection, and agent delegation are allowed without repeated approval prompts. Sensitive environment files and private keys are blocked. Hard resets, Git clean operations, recursive deletion, sudo, and forced pushes are blocked. The coordinator must only push when the user explicitly asks it to push for the current task; commits are local.
+Routine workspace reads, edits, shell commands, tests, formatting, builds, Git inspection, and agent delegation are allowed without repeated approval prompts. Sensitive environment files and private keys are blocked. Hard resets, Git clean operations, recursive deletion, sudo, and forced pushes are blocked. Ordinary pushes are approval-gated; the coordinator must only request a push when the user explicitly asks for it. Commits are local.
 
 Existing user-defined permission rules are preserved and remain later in the merged permission list, so pre-existing stricter rules can still restrict an action.
 

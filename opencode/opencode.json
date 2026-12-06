@@ -50,7 +50,7 @@
     "servers": {
       "context7": {
         "type": "remote",
-        "url": "https://mcp.context7.com/mcp/oauth",
+        "url": "https://mcp.context7.com/mcp",
         "timeout": 30000
       },
       "playwright": {
