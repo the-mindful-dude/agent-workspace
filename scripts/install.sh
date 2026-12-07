@@ -33,6 +33,35 @@ command -v python3 >/dev/null 2>&1 || {
   exit 1
 }
 
+# This repository intentionally ships native OpenCode V2 configuration and
+# V2 agent frontmatter. Never write it into a V1 installation.
+if command -v opencode >/dev/null 2>&1; then
+  OPENCODE_VERSION="$(opencode --version 2>/dev/null | head -n 1 || true)"
+  if [[ "$OPENCODE_VERSION" =~ (^|[^0-9])([0-9]+)\\. ]]; then
+    OPENCODE_MAJOR="${BASH_REMATCH[2]}"
+    if ((OPENCODE_MAJOR < 2)); then
+      cat >&2 <<EOF
+Agent Workspace requires OpenCode V2, but the detected CLI is: $OPENCODE_VERSION
+The installer has not changed any files.
+
+On Linux, remove the Snap V1 package and install V2:
+  sudo snap remove opencode
+  curl -fsSL https://opencode.ai/v2/install | bash
+
+Then open a new terminal and verify:
+  opencode --version
+
+Run ./scripts/install.sh again only after the version reports 2.x.
+EOF
+      exit 1
+    fi
+  else
+    printf 'Could not determine OpenCode version from: %s\n' "$OPENCODE_VERSION" >&2
+    printf 'Refusing to install V2-only configuration without confirming OpenCode V2.\n' >&2
+    exit 1
+  fi
+fi
+
 if ((DRY_RUN)); then
   printf 'Would install OpenCode files from: %s\n' "$SOURCE_DIR"
   printf 'Target configuration directory: %s\n' "$TARGET_DIR"

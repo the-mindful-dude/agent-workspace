@@ -18,6 +18,7 @@ There are no Git submodules or runtime package dependencies in this repository.
 ## Requirements
 
 - OpenCode with V2 configuration support.
+- If OpenCode V1 is installed, replace it with V2 before running the installer; the installer checks this and refuses to write V2-only configuration into V1.
 - Bash and Python 3 for the management scripts.
 - Node.js/npm when using the Playwright MCP server.
 - A one-time browser OAuth sign-in for Context7.
@@ -27,6 +28,13 @@ There are no Git submodules or runtime package dependencies in this repository.
 Clone the repository, then run:
 
     ./scripts/install.sh
+
+The installer requires OpenCode V2 and checks the detected CLI version before changing files. On Linux systems using the Snap V1 package, replace it with V2 first:
+
+    sudo snap remove opencode
+    curl -fsSL https://opencode.ai/v2/install | bash
+
+Open a new terminal and verify that `opencode --version` reports `2.x`. OpenCode V1 and V2 both use the `opencode` command; there is no separate `opencode2` command. See the [official V1-to-V2 migration guide](https://opencode.ai/docs/migrate-v1/).
 
 The installer targets `$XDG_CONFIG_HOME/opencode`, or `~/.config/opencode` when XDG_CONFIG_HOME is unset. Use `--target DIR` to select another location.
 
