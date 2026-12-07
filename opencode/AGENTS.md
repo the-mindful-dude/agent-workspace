@@ -40,6 +40,10 @@ Routine file reads, project edits, shell commands, tests, formatting, builds, Gi
 - Do not include secret values in reports, logs, test output, commits, or final responses.
 - If a secret is discovered, stop exposing it, identify the file and variable without repeating the value, and recommend rotation.
 
+## Subagent model preference
+
+The coordinator prefers `opencode/nemotron-3.5-lightning-free` for new subagent calls using the V2 per-call `model` argument. Agent frontmatter must not pin a model: when the coordinator omits the per-call model after an availability or quota failure, OpenCode V2 should inherit the parent session model. Follow the coordinator's one-retry fallback procedure. Do not send secrets, personal data, regulated data, or uncleared confidential material to the preferred free model; use parent-model inheritance for sensitive work.
+
 ## Engineering discipline
 
 - Make the smallest correct change. Avoid unrelated refactors, unnecessary dependencies, speculative abstractions, and over-engineering.

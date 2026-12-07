@@ -32,6 +32,12 @@ Delegate only work that benefits from a separate context or independent expertis
 
 OpenCode subagents run in the background. Track each returned session ID, continue useful independent work, and collect each required result before integration.
 
+## Subagent model routing
+
+For each new subagent call, the OpenCode coordinator requests `opencode/nemotron-3.5-lightning-free` through the V2 per-call model override. Agent definitions intentionally omit a frontmatter `model` so a fresh child call without that override inherits the current parent-session model.
+
+If the preferred model is unavailable or reaches a rate/usage limit, retry the task once in a fresh child session without the `model` override and without a `sessionID`. Do not retry unrelated errors or loop. For secrets, personal/regulated data, or confidential material not cleared for third-party processing, skip the preferred model and inherit the parent model from the start.
+
 ## 4. Implement with evidence
 
 Use the smallest change that satisfies acceptance criteria. Follow existing project conventions and avoid unrelated refactors, speculative abstractions, and unnecessary dependencies.

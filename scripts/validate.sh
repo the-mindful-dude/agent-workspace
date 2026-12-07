@@ -57,6 +57,8 @@ for path in agent_files:
         errors.append(f"{path.relative_to(root)}: V2 permissions list is missing")
     if re.search(r"(?m)^(permission|bash|task):", frontmatter):
         errors.append(f"{path.relative_to(root)}: V1 permission/task fields remain")
+    if path.name != "coordinator.md" and re.search(r"(?m)^model:", frontmatter):
+        errors.append(f"{path.relative_to(root)}: subagents must not pin a model; coordinator applies a per-call preference with parent-model fallback")
 # Scan repository text files, not just agent prompts and runtime configuration.
 text_suffixes = {".md", ".mdx", ".json", ".jsonc", ".sh", ".yaml", ".yml", ".toml", ".txt"}
 for path in root.rglob("*"):
@@ -83,7 +85,7 @@ if (root / "package.json").exists() or (root / "opencode" / "package.json").exis
     errors.append("Unused package.json manifest remains")
 
 coordinator = (agents_dir / "coordinator.md").read_text(encoding="utf-8")
-for phrase in ["in parallel", "disjoint", "session ID", "Do not fabricate"]:
+for phrase in ["in parallel", "disjoint", "session ID", "Do not fabricate", "opencode/nemotron-3.5-lightning-free", "fresh subagent call", "omit both", "parent session's current model"]:
     if phrase.lower() not in coordinator.lower():
         errors.append(f"Coordinator is missing required orchestration guidance: {phrase}")
 

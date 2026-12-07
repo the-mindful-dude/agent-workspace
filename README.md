@@ -10,7 +10,7 @@ The repository is the source of truth. OpenCode is the first supported runtime; 
 - `opencode/commands/` — reusable OpenCode commands.
 - `opencode/opencode.json` — OpenCode V2 configuration, default agent, permissions, and MCP servers.
 - `opencode/AGENTS.md` — shared operating rules loaded by OpenCode.
-- `workflows/engineering.md` — task, delegation, parallelism, and recovery workflow.
+- `workflows/engineering.md` — task, delegation, parallelism, model routing, and recovery workflow.
 - `scripts/` — installation, synchronization, removal, and validation.
 
 There are no Git submodules or runtime package dependencies in this repository.
@@ -65,6 +65,12 @@ Remove the managed installation and restore the files backed up by the installer
 Both scripts accept `--target DIR`. Backups are retained under `<target>/.agent-workspace-backups/`.
 
 Edit files in this repository, not the installed copy. Run `sync.sh` after changing the repository.
+
+## Subagent model routing
+
+The coordinator prefers `opencode/nemotron-3.5-lightning-free` for every new subagent call, including built-in Explore, using OpenCode V2's per-call model override. Specialist agent files intentionally do not pin a model. If Nemotron is unavailable or its usage limit is reached, the coordinator retries once in a fresh child session without a model override; OpenCode then inherits the coordinator's current session model.
+
+Nemotron 3.5 Lightning Free is currently listed in the OpenCode model catalog, but free-model availability and limits can change. Its trial-use notice says not to submit personal or confidential data. The coordinator therefore skips it for secrets, personal/regulated data, and confidential material not cleared for third-party processing, and uses parent-model inheritance instead. See the [OpenCode agent model rules](https://opencode.ai/docs/agents/) and [model catalog](https://models.opencode.ai/providers/opencode/).
 
 ## Permission model
 
