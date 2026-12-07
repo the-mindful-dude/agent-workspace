@@ -34,9 +34,9 @@ OpenCode subagents run in the background. Track each returned session ID, contin
 
 ## Subagent model routing
 
-For each new subagent call, the OpenCode coordinator requests `opencode/nemotron-3.5-lightning-free` through the V2 per-call model override. Agent definitions intentionally omit a frontmatter `model` so a fresh child call without that override inherits the current parent-session model.
+Nemotron use is opt-in separately for each new project. At the start of a new project, ask the user whether `opencode/nemotron-3.5-lightning-free` may be used for subagent sessions in that project. Until explicit approval, omit the V2 per-call `model` override so every child inherits the parent session model. Do not carry approval to another project. If the user declines or consent cannot be obtained, continue using parent-model inheritance.
 
-If the preferred model is unavailable or reaches a rate/usage limit, retry the task once in a fresh child session without the `model` override and without a `sessionID`. Do not retry unrelated errors or loop. For secrets, personal/regulated data, or confidential material not cleared for third-party processing, skip the preferred model and inherit the parent model from the start.
+After project-level approval, the coordinator may request Nemotron through the V2 per-call model override. Agent definitions intentionally omit a frontmatter `model` so a fresh child call without that override inherits the current parent-session model. If the preferred model is unavailable or reaches a rate/usage limit, retry the task once in a fresh child session without the `model` override and without a `sessionID`. Do not retry unrelated errors or loop. For secrets, personal/regulated data, or confidential material not cleared for third-party processing, skip the preferred model and inherit the parent model from the start, even when project-level approval exists.
 
 ## 4. Implement with evidence
 

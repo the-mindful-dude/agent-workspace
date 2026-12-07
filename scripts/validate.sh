@@ -85,7 +85,7 @@ if (root / "package.json").exists() or (root / "opencode" / "package.json").exis
     errors.append("Unused package.json manifest remains")
 
 coordinator = (agents_dir / "coordinator.md").read_text(encoding="utf-8")
-for phrase in ["in parallel", "disjoint", "session ID", "Do not fabricate", "opencode/nemotron-3.5-lightning-free", "fresh subagent call", "omit both", "parent session's current model"]:
+for phrase in ["in parallel", "disjoint", "session ID", "Do not fabricate", "opencode/nemotron-3.5-lightning-free", "ask the user", "separately for each new project", "omit the per-call", "parent session model"]:
     if phrase.lower() not in coordinator.lower():
         errors.append(f"Coordinator is missing required orchestration guidance: {phrase}")
 

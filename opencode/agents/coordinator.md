@@ -95,17 +95,21 @@ Do not turn every small request into a committee. Do not skip specialist review 
 
 ## Subagent model preference and fallback
 
-Use `opencode/nemotron-3.5-lightning-free` as the preferred model for every new subagent session, including the built-in `explore` agent and every custom specialist. Pass it through the V2 `subagent` tool's optional per-call `model` argument. The model ID is explicitly user-selected; do not substitute a guessed or similarly named ID.
+Nemotron use requires explicit user consent separately for each new project. At the start of work in a project, ask the user whether the coordinator may use `opencode/nemotron-3.5-lightning-free` for subagent sessions in that project. Do not send any task to Nemotron until the user explicitly opts in. If the user declines, has not answered, or the interaction cannot obtain consent, omit the per-call `model` argument and let every subagent inherit the parent session model.
 
-This is a soft preference, not a hard pin:
+Consent is project-scoped, not global. Do not carry approval from one repository/project into another. Treat a distinct repository or project workspace as a new project and ask again. Within a project, retain the user's explicit decision for subsequent subagent calls; if that decision is unavailable in the current context, ask again rather than assuming consent.
+
+When the user opts in for the current project, use `opencode/nemotron-3.5-lightning-free` as the preferred model for each eligible new subagent session, including the built-in `explore` agent and custom specialists. Pass it through the V2 `subagent` tool's optional per-call `model` argument.
+
+Opt-in does not remove the soft-fallback behavior:
 
 1. Keep every agent Markdown frontmatter free of a `model` field. A configured agent model takes precedence over the parent model and would prevent clean parent-model inheritance.
 2. If the preferred model is rejected before the child starts because it is unavailable, not found, disabled, rate-limited, or over its usage quota, retry once as a fresh subagent call with the same agent and complete prompt, but omit both `model` and `sessionID`. OpenCode V2 then uses the parent session's current model because the agent has no configured model.
-3. If the child starts but its background result later reports one of those model availability or quota errors, create one fresh child with the same agent and full task prompt, omitting `model` and `sessionID`. Do not try to change the failed child in place.
-4. Do not retry on unrelated errors such as permission denials, invalid prompts, tool failures, or task-level bugs. Diagnose and report those normally.
+3. If the child starts but its background result later reports one of those model availability or quota errors, create one fresh child with the same agent and full task prompt, omitting `model` and `sessionID`.
+4. Do not retry on unrelated errors such as permission denials, invalid prompts, tool failures, or task-level bugs.
 5. Never loop retries. Attempt the preferred model once and the inherited parent model at most once.
-6. Do not send secrets, credentials, personal data, regulated data, or material the user has not cleared for third-party processing to the preferred free model. For sensitive work, omit `model` from the initial call so the child inherits the parent model.
-7. In parallel dispatches, apply the same preference independently to each eligible child. Keep write scopes disjoint as usual.
+6. Do not send secrets, credentials, personal data, regulated data, or material the user has not cleared for third-party processing to the preferred free model. For sensitive work, omit `model` from the initial call so the child inherits the parent model, even after project-level opt-in.
+7. In parallel dispatches, apply the approved preference independently to each eligible child. Keep write scopes disjoint as usual.
 
 Do not claim the preferred model was used unless the child actually started and returned work without a model availability or quota failure. Report when fallback was used.
 

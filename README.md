@@ -68,9 +68,9 @@ Edit files in this repository, not the installed copy. Run `sync.sh` after chang
 
 ## Subagent model routing
 
-The coordinator prefers `opencode/nemotron-3.5-lightning-free` for every new subagent call, including built-in Explore, using OpenCode V2's per-call model override. Specialist agent files intentionally do not pin a model. If Nemotron is unavailable or its usage limit is reached, the coordinator retries once in a fresh child session without a model override; OpenCode then inherits the coordinator's current session model.
+Nemotron use requires explicit opt-in separately for each new project. At the start of a project, the coordinator asks whether `opencode/nemotron-3.5-lightning-free` may be used for subagent sessions in that project. Until approval, subagents inherit the parent session model. Approval does not carry over to another project. If approved, the coordinator uses OpenCode V2's per-call model override and retries once with parent-model inheritance if Nemotron is unavailable or its usage limit is reached.
 
-Nemotron 3.5 Lightning Free is currently listed in the OpenCode model catalog, but free-model availability and limits can change. Its trial-use notice says not to submit personal or confidential data. The coordinator therefore skips it for secrets, personal/regulated data, and confidential material not cleared for third-party processing, and uses parent-model inheritance instead. See the [OpenCode agent model rules](https://opencode.ai/docs/agents/) and [model catalog](https://models.opencode.ai/providers/opencode/).
+Nemotron 3.5 Lightning Free is listed in the OpenCode model catalog, but free-model availability and limits can change. Its trial-use notice says not to submit personal or confidential data. Even after project-level approval, the coordinator skips it for secrets, personal/regulated data, and confidential material not cleared for third-party processing. See the [OpenCode agent model rules](https://opencode.ai/docs/agents/) and [model catalog](https://models.opencode.ai/providers/opencode/).
 
 ## Permission model
 

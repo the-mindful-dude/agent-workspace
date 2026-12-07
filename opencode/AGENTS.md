@@ -42,7 +42,7 @@ Routine file reads, project edits, shell commands, tests, formatting, builds, Gi
 
 ## Subagent model preference
 
-The coordinator prefers `opencode/nemotron-3.5-lightning-free` for new subagent calls using the V2 per-call `model` argument. Agent frontmatter must not pin a model: when the coordinator omits the per-call model after an availability or quota failure, OpenCode V2 should inherit the parent session model. Follow the coordinator's one-retry fallback procedure. Do not send secrets, personal data, regulated data, or uncleared confidential material to the preferred free model; use parent-model inheritance for sensitive work.
+Nemotron use is opt-in separately for each new project. The coordinator must ask the user before using `opencode/nemotron-3.5-lightning-free` in that project. Until explicit approval is given, or if consent is unavailable, omit the per-call model override so subagents inherit the parent model. Do not carry consent across projects. After approval, follow the coordinator's one-retry fallback procedure. Agent frontmatter must not pin a model. Even with approval, do not send secrets, personal data, regulated data, or uncleared confidential material to the preferred free model; use parent-model inheritance for sensitive work.
 
 ## Engineering discipline
 
